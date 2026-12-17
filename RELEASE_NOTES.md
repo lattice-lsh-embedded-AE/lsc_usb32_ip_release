@@ -1,5 +1,73 @@
 # Release Notes
 
+## v0.5.0 (2026-12-17) - draft
+
+### Components
+
+| Part | Version |
+|------|---------|
+| IPK `lsh_usb32_dev_controller` | 0.5.0 (controller 0x0303, driver 0x0103, register ABI 0x0101) |
+| Evaluation projects | design 0004, USB PID 0xFD81, bcdDevice 0x6515 |
+| USB Tools | 0.6.8 |
+| IP User Guide | v0.1 rev C |
+
+### IPK 0.5.0
+
+- IPK renamed to `lsh_usb32_dev_controller`.
+- Controller 0x0303:
+  - Bulk / interrupt OUT data packets are handled as they arrive (fixes a
+    receive hole under burst traffic).
+  - No U1 / U2 entry between an ERDY and the host's IN request.
+  - Streaming IN retry never moves the send pointer forward.
+  - Streaming ports renamed `strm_in*` / `strm_out*`; 16-bit LMMI bus;
+    new `SERDES_LANE_A` setting.
+- Driver v1.3:
+  - EP0 vendor control interface (device control without a CDC port), also
+    in the USB 2.0 configuration.
+  - DFU is interface 0 and vendor control interface 1 at both USB 2.0 and
+    SuperSpeed.
+  - CDC loopback; UVC without a status endpoint.
+- Packaging: default endpoint map is one Bulk streaming IN lane; example
+  constraints with optional `usb_clk` / `phy_clk` clock uncertainty and a PAR
+  hold option; ULPI OE multicycle constraint without a pad name.
+
+### Evaluation Projects (design 0004)
+
+- Updated to IPK 0.5.0 and driver v1.3.
+- Device control over EP0 (vendor interface) replaces the CDC console;
+  functions are UVC + DFU + device control. Firmware variant `uvc_dfu_vnd`.
+- Same interface numbers at USB 2.0 and SuperSpeed (DFU 0, device
+  control 1).
+- UVC status endpoint removed.
+
+### USB Tools 0.6.8
+
+- Device control over EP0: the vendor interface is found by its
+  descriptors; console commands are sent as EP0 requests. The console shows
+  which channel (EP0 control or CDC) is in use.
+- Test page: new Vendor group (N1 identity, N2 control requests, N3 bulk
+  loopback).
+- DFU: the bitstream is checked against the FPGA family of the running
+  device before an update; the selected file is followed on disk.
+- Video page: device telemetry over EP0.
+- A device that comes back at another speed is shown with its new speed;
+  the EP0 control interface is found again after a re-plug.
+
+### Known Issues
+
+- None.
+
+### Test Status
+
+Evaluation design 0004 (see `test-report/`):
+
+- UVC + DFU + device control (USB Tools 0.6.8): PASS at Gen2x2, Gen2x1 and
+  Gen1x1. Bulk loopback skipped (no loopback endpoints in this design);
+  resolution switching skipped (one resolution per link speed).
+- USB-IF Chapter 9 (USB3CV): PASS at Gen2x1, Gen1x1 and USB 2.0 HS. Gen2x2
+  not tested (no test unit with USB 2.0 and Gen2x2 ports on the same host
+  controller).
+
 ## v0.4.0 (2026-12-07) - draft
 
 ### Components

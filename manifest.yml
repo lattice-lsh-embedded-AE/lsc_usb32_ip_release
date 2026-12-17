@@ -10,6 +10,68 @@
 #   status        - ready | pending (asset not built / not attached yet)
 
 releases:
+  - release: v0.5.0
+    date: 2026-12-17
+    state: draft            # draft until every asset is attached and checked
+    device: LFCPNX-100-9LFG672C
+    radiant: "2026.1"
+
+    ipk:
+      name: lsh_usb32_dev_controller         # renamed from lsh_cpnx_usb3_dev_controller
+      version: 0.5.0
+      controller:
+        ctrl_ver: "0x0303"
+        commit: 5ba1afe4    # last commit of rtl/usb3_dev_controller
+      driver:
+        drv_ver: "0x0103"   # lsc_usb driver v1.3
+        commit: 9fc288ae    # last commit of firmware/usb3_test/src/usb3
+      reg_abi_ver: "0x0101"
+      source: { repo: lattice-lsh-embedded-AE/lsc_usb3, tag: ipk-v0.5.0, commit: c9848821 }   # tag not created yet
+      asset: lsh_usb32_dev_controller_0.5.0.ipk
+      md5: 97d5af62f3354514e820bfd2c43ed94b
+      status: ready
+
+    eval:
+      design_ver: "0004"
+      usb_pid: "0xFD81"
+      bcd_device: "0x6515"
+      builds:
+        - { name: x1, rdf: build/lsc_usb32_eval_x1.rdf, impl: impl_x1, links: "Gen1, Gen2x1, USB 2.0" }
+        - { name: x2, rdf: build/lsc_usb32_eval_x2.rdf, impl: impl_x2, links: "Gen1, Gen2x1, Gen2x2, USB 2.0" }
+      ip_used: { ipk: 0.5.0, controller_commit: 5ba1afe4 }   # must match ipk above
+      source: { repo: lattice-lsh-embedded-AE/lsc_usb32_eval, tag: v0004, commit: c4f78959 }
+      asset: lsc_usb32_eval-0004.zip   # GitHub archive of tag v0004
+      md5: 1220465c9f3edbe0374956745ea98b42
+      status: ready
+
+    demo:                   # prebuilt images of eval design 0004, for Quick Demo
+      source: { repo: lattice-lsh-embedded-AE/lsc_usb32_eval, tag: v0004, commit: c4f78959 }
+      assets:
+        - { file: lsc_usb32_eval_x1_usb3_eval_uvc_dfu_vnd_0004.bit, md5: b835151b50902e47cd677f0498b254a6, status: ready }
+        - { file: lsc_usb32_eval_x2_usb3_eval_uvc_dfu_vnd_0004.bit, md5: 3b6eb303c477d9b5441980aa225c5398, status: ready }
+        - { file: usb3_eval_uvc_dfu_vnd_0004.mem, md5: 054b4ee2673b2e2b64745ef43a43cf91, status: ready }   # firmware image, same for x1 / x2
+
+    tools:
+      version: 0.6.8
+      platform: win64
+      source: { repo: lattice-lsh-embedded-AE/lsc_usb32_tools, tag: v0.6.8, commit: 5e06438f }
+      asset: lsc_usb32_tools_v0.6.8_5e06438f_win64.zip
+      md5: 9537ef095116b4071f9618bc678524a7
+      status: ready
+
+    docs:
+      - { title: USB 3.2 Device Controller User Guide, version: v0.1 rev C,
+          asset: Lattice_USB3.2_Device_Controller_UG_v0.1-revc.pdf,
+          md5: 1720393f71a39a7a9b7042bbb8c14668, status: ready }
+      - { title: USB 3.2 Tools User Guide,
+          asset: Lattice_USB32_Tools_User_Guide.pdf,
+          md5: 11eec1b30b08cda51534914b36414b2a, status: ready }   # same file as v0.3.2
+      - { title: Quick Demo Usage,
+          asset: LFCPNX-100_USB_Quick_Demo.pdf,
+          md5: a9b5652ba146527ee1cb1dc248c51fb3, status: ready }   # same file as v0.3.2
+      - { title: Test Report, version: eval 0004,
+          asset: doc/test-report/, status: ready }   # README.md + 3 class-function + 3 Ch9 HTML reports
+
   - release: v0.4.0
     date: 2026-12-07
     state: draft            # draft until every asset is attached and checked
